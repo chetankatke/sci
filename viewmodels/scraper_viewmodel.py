@@ -3,8 +3,8 @@ import logging
 from typing import List, Optional
 from PyQt6.QtCore import QObject, pyqtSignal, QThread, pyqtSlot
 
-from src.services.scraper_service import ScraperService
-from src.models.judgment import Judgment
+from services.scraper_service import ScraperService
+from models.judgment import Judgment
 
 logger = logging.getLogger(__name__)
 

@@ -4,7 +4,7 @@ import time
 from pathlib import Path
 from typing import List, Optional, Set, Tuple
 from google.genai import Client, types
-from src.models.ai import AIResponse, Citation
+from models.ai import AIResponse, Citation
 
 logger = logging.getLogger(__name__)
 

@@ -13,11 +13,11 @@ from PyQt6.QtWidgets import (
 from PyQt6.QtCore import Qt, QDate, pyqtSlot
 from PyQt6.QtGui import QFont, QPixmap
 
-from src.views.components.pdf_viewer import PDFViewerWidget
-from src.views.components.captcha_dialog import CaptchaDialog
-from src.viewmodels.scraper_viewmodel import ScraperViewModel
-from src.viewmodels.audio_viewmodel import AudioViewModel
-from src.viewmodels.rag_viewmodel import RAGViewModel
+from views.components.pdf_viewer import PDFViewerWidget
+from views.components.captcha_dialog import CaptchaDialog
+from viewmodels.scraper_viewmodel import ScraperViewModel
+from viewmodels.audio_viewmodel import AudioViewModel
+from viewmodels.rag_viewmodel import RAGViewModel
 
 logger = logging.getLogger(__name__)
 
@@ -292,6 +292,9 @@ class MainWindow(QMainWindow):
         # Viewer
         self.file_list.itemDoubleClicked.connect(self._on_file_selected)
         self.pdf_viewer.btn_summarize.clicked.connect(self._on_summarize_request)
+        self.combo_view_year.currentTextChanged.connect(self._on_viewer_year_changed)
+        self.combo_view_month.currentTextChanged.connect(self._on_viewer_month_changed)
+        self.tabs.currentChanged.connect(self._on_tab_changed)
 
         # Audio VM Signals
         self.audio_vm.summary_ready.connect(self._on_summary_ready)
@@ -300,6 +303,62 @@ class MainWindow(QMainWindow):
         # RAG
         self.btn_rag_search.clicked.connect(self._on_rag_search)
         self.rag_vm.answer_ready.connect(self.rag_results.setPlainText)
+
+    def _on_tab_changed(self, index):
+        if self.tabs.widget(index) == self.viewer_tab:
+            self._refresh_viewer_years()
+
+    def _get_download_path(self):
+        return Path(self.edit_download_path.text())
+
+    def _refresh_viewer_years(self):
+        current_year = self.combo_view_year.currentText()
+        self.combo_view_year.blockSignals(True)
+        self.combo_view_year.clear()
+        
+        base_dir = self._get_download_path()
+        if base_dir.exists() and base_dir.is_dir():
+            years = sorted([d.name for d in base_dir.iterdir() if d.is_dir()], reverse=True)
+            self.combo_view_year.addItems(years)
+            
+            if current_year in years:
+                self.combo_view_year.setCurrentText(current_year)
+            elif years:
+                self.combo_view_year.setCurrentIndex(0)
+                
+        self.combo_view_year.blockSignals(False)
+        self._on_viewer_year_changed(self.combo_view_year.currentText())
+
+    def _on_viewer_year_changed(self, year):
+        current_month = self.combo_view_month.currentText()
+        self.combo_view_month.blockSignals(True)
+        self.combo_view_month.clear()
+        
+        if year:
+            year_dir = self._get_download_path() / year
+            if year_dir.exists() and year_dir.is_dir():
+                months = sorted([d.name for d in year_dir.iterdir() if d.is_dir()])
+                self.combo_view_month.addItems(months)
+                
+                if current_month in months:
+                    self.combo_view_month.setCurrentText(current_month)
+                elif months:
+                    self.combo_view_month.setCurrentIndex(0)
+                    
+        self.combo_view_month.blockSignals(False)
+        self._on_viewer_month_changed(self.combo_view_month.currentText())
+
+    def _on_viewer_month_changed(self, month):
+        self.file_list.clear()
+        year = self.combo_view_year.currentText()
+        if year and month:
+            month_dir = self._get_download_path() / year / month
+            if month_dir.exists() and month_dir.is_dir():
+                files = sorted([f for f in month_dir.rglob('*') if f.is_file() and f.suffix.lower() == '.pdf'])
+                for f in files:
+                    item = QListWidgetItem(f.name)
+                    item.setData(Qt.ItemDataRole.UserRole, str(f))
+                    self.file_list.addItem(item)
 
     def _on_browse(self):
         path = QFileDialog.getExistingDirectory(self, "Select Download Directory", self.edit_download_path.text())

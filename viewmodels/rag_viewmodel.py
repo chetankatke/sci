@@ -3,10 +3,10 @@ import logging
 from typing import List, Optional, Dict, Any, Set
 from PyQt6.QtCore import QObject, pyqtSignal, QThread, pyqtSlot
 
-from src.services.rag_service import RAGService
-from src.services.notebooklm_service import NotebookLMService
-from src.models.judgement import SearchResult
-from src.models.ai import AIResponse
+from services.rag_service import RAGService
+from services.notebooklm_service import NotebookLMService
+from models.judgement import SearchResult
+from models.ai import AIResponse
 
 logger = logging.getLogger(__name__)
 

@@ -1,0 +1,9 @@
+PyQt6
+python-dotenv
+google-genai
+aiohttp
+playwright
+playwright-stealth
+chromadb
+pymupdf
+httpx

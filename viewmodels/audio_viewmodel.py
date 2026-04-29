@@ -4,7 +4,7 @@ from pathlib import Path
 from typing import Optional, Tuple
 from PyQt6.QtCore import QObject, pyqtSignal, QThread, pyqtSlot
 
-from src.services.audio_service import AudioService
+from services.audio_service import AudioService
 
 logger = logging.getLogger(__name__)
 

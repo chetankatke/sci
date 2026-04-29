@@ -7,17 +7,17 @@ from PyQt6.QtWidgets import QApplication
 # Add project root to path
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
-from src.services.config_service import ConfigService
-from src.services.ai_service import AIService
-from src.services.scraper_service import ScraperService
-from src.services.audio_service import AudioService
-from src.services.rag_service import RAGService
-from src.services.notebooklm_service import NotebookLMService
-from src.services.telegram_service import TelegramService
-from src.viewmodels.scraper_viewmodel import ScraperViewModel
-from src.viewmodels.audio_viewmodel import AudioViewModel
-from src.viewmodels.rag_viewmodel import RAGViewModel
-from src.views.main_window import MainWindow
+from services.config_service import ConfigService
+from services.ai_service import AIService
+from services.scraper_service import ScraperService
+from services.audio_service import AudioService
+from services.rag_service import RAGService
+from services.notebooklm_service import NotebookLMService
+from services.telegram_service import TelegramService
+from viewmodels.scraper_viewmodel import ScraperViewModel
+from viewmodels.audio_viewmodel import AudioViewModel
+from viewmodels.rag_viewmodel import RAGViewModel
+from views.main_window import MainWindow
 
 def setup_logging():
     logging.basicConfig(

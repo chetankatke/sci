@@ -1,0 +1,7 @@
+judgements/
+**/__pycache__/
+*.pyc
+.env
+app.log
+rag_db/
+.venv/

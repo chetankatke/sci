@@ -2,8 +2,8 @@ import logging
 import asyncio
 from typing import List, Optional, Dict, Any
 import chromadb
-from src.services.ai_service import AIService
-from src.models.judgement import SearchResult
+from services.ai_service import AIService
+from models.judgement import SearchResult
 
 logger = logging.getLogger(__name__)
 

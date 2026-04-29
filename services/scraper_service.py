@@ -11,8 +11,8 @@ import aiohttp
 from playwright.async_api import async_playwright, Page, expect
 from playwright_stealth import Stealth
 
-from src.models.judgment import Judgment
-from src.services.ai_service import AIService
+from models.judgment import Judgment
+from services.ai_service import AIService
 
 logger = logging.getLogger(__name__)
 
@@ -185,7 +185,8 @@ class ScraperService:
         for j in judgments:
             try:
                 dt = datetime.strptime(j.judgment_date, "%d-%m-%Y")
-                path_key = f"{dt.year}/{dt.strftime('%B')}"
+                date_str = dt.strftime("%d-%m-%Y")
+                path_key = f"{dt.year}/{dt.strftime('%B')}/{date_str}"
             except:
                 path_key = "unsorted"
             
@@ -333,8 +334,9 @@ class ScraperService:
 
                 year_str = str(dt.year)
                 month_str = dt.strftime("%B")
+                date_str = dt.strftime("%d-%m-%Y")
                 
-                target_dir = self.download_dir / year_str / month_str
+                target_dir = self.download_dir / year_str / month_str / date_str
                 target_dir.mkdir(parents=True, exist_ok=True)
 
                 if judgment.neutral_citation:
